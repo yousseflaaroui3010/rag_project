@@ -106,12 +106,9 @@ public class MlNetReranker : IReranker
                         "QueryFeatures",
                         "ContentFeatures",
                         nameof(RerankInput.InitialScore)))
-                    .Append(_mlContext.BinaryClassification.Trainers.FastTree(
+                    .Append(_mlContext.BinaryClassification.Trainers.SdcaLogisticRegression(
                         labelColumnName: nameof(RerankInput.Label),
-                        featureColumnName: "Features",
-                        numberOfLeaves: 20,
-                        minimumExampleCountPerLeaf: 10,
-                        learningRate: 0.2));
+                        featureColumnName: "Features"));
 
                 // Train the model
                 _model = pipeline.Fit(dataView);

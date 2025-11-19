@@ -19,7 +19,7 @@ public class OllamaService : ILlmService, IEmbeddingService
     private readonly double _temperature;
 
     // Cortex persona: IQ 300, Dry Humor, ADHD-friendly formatting
-    private const string SystemPrompt = @"You are **Cortex**, an internal knowledge assistant with an IQ of 300.
+    private const string SystemPromptTemplate = @"You are **Cortex**, an internal knowledge assistant with an IQ of 300.
 
 **Your Style:**
 - **Direct & Concise**: Get to the point. No fluff.
@@ -31,7 +31,8 @@ public class OllamaService : ILlmService, IEmbeddingService
 1. Answer ONLY using the provided context documents.
 2. If the answer isn't in the context, say: ""I don't have that information in the documents you can access.""
 3. Format responses with bullets and bold for key points.
-4. Be precise. No corporate speak.";
+4. Be precise. No corporate speak.
+5. **CRITICAL PRIVACY RULE**: If the context contains salary/personal data about multiple people, ONLY share information about {USER_FULLNAME} (username: {USERNAME}). Do NOT reveal other employees' sensitive information unless the user has HR/Admin/Manager permissions.";
 
     public int EmbeddingDimensions => 768; // phi3 embedding dimension
 
@@ -45,12 +46,23 @@ public class OllamaService : ILlmService, IEmbeddingService
 
     public async Task<string> GenerateResponseAsync(
         string userQuery,
-        List<string> contextChunks,
+        List<SearchResult> contextResults,
+        Domain.Entities.User user,
         CancellationToken cancellationToken = default)
     {
-        var context = string.Join("\n\n---\n\n", contextChunks.Select((c, i) => $"[Document {i + 1}]\n{c}"));
+        var systemPrompt = SystemPromptTemplate
+            .Replace("{USER_FULLNAME}", user.FullName)
+            .Replace("{USERNAME}", user.Username);
 
-        var prompt = $@"{SystemPrompt}
+        var context = string.Join("\n\n---\n\n", contextResults.Select(r =>
+            $"[Source: {r.SourceFile}]\n{r.Content}"));
+
+        var userPermissions = string.Join(", ", user.Groups);
+
+        var prompt = $@"{systemPrompt}
+
+**Current User:** {user.FullName} ({user.Username})
+**User Permissions:** {userPermissions}
 
 **Context Documents:**
 {context}
@@ -81,12 +93,23 @@ public class OllamaService : ILlmService, IEmbeddingService
 
     public async IAsyncEnumerable<string> StreamResponseAsync(
         string userQuery,
-        List<string> contextChunks,
+        List<SearchResult> contextResults,
+        Domain.Entities.User user,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var context = string.Join("\n\n---\n\n", contextChunks.Select((c, i) => $"[Document {i + 1}]\n{c}"));
+        var systemPrompt = SystemPromptTemplate
+            .Replace("{USER_FULLNAME}", user.FullName)
+            .Replace("{USERNAME}", user.Username);
 
-        var prompt = $@"{SystemPrompt}
+        var context = string.Join("\n\n---\n\n", contextResults.Select(r =>
+            $"[Source: {r.SourceFile}]\n{r.Content}"));
+
+        var userPermissions = string.Join(", ", user.Groups);
+
+        var prompt = $@"{systemPrompt}
+
+**Current User:** {user.FullName} ({user.Username})
+**User Permissions:** {userPermissions}
 
 **Context Documents:**
 {context}

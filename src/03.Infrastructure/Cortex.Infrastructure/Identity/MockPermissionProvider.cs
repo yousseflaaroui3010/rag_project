@@ -43,7 +43,8 @@ public class MockPermissionProvider : IPermissionProvider
         // Simple heuristic: if filename contains certain keywords, restrict access
         if (fileName.Contains("salary") || fileName.Contains("payroll") || fileName.Contains("hr"))
         {
-            return Task.FromResult(new List<string> { "HR", "Managers", "Admin" });
+            // Allow Employees to access salary data - LLM will filter to show only their own info
+            return Task.FromResult(new List<string> { "HR", "Managers", "Admin", "Employees" });
         }
 
         if (fileName.Contains("confidential") || fileName.Contains("private"))

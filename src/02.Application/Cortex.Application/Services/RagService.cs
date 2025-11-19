@@ -18,19 +18,25 @@ public class RagService : IRagService
     private readonly ILlmService _llmService;
     private readonly IPermissionProvider _permissionProvider;
     private readonly IEnumerable<IFileExtractor> _fileExtractors;
+    private readonly IConversationStore? _conversationStore;
+    private readonly IReranker? _reranker;
 
     public RagService(
         IVectorStore vectorStore,
         IEmbeddingService embeddingService,
         ILlmService llmService,
         IPermissionProvider permissionProvider,
-        IEnumerable<IFileExtractor> fileExtractors)
+        IEnumerable<IFileExtractor> fileExtractors,
+        IConversationStore? conversationStore = null,
+        IReranker? reranker = null)
     {
         _vectorStore = vectorStore;
         _embeddingService = embeddingService;
         _llmService = llmService;
         _permissionProvider = permissionProvider;
         _fileExtractors = fileExtractors;
+        _conversationStore = conversationStore;
+        _reranker = reranker;
     }
 
     public async Task<string> AskQuestionAsync(string query, User user, CancellationToken cancellationToken = default)
@@ -53,12 +59,11 @@ public class RagService : IRagService
                 return "I couldn't find any relevant information in the documents you have access to. Make sure you've ingested some documents first using /ingest";
             }
 
-            // 3. Extract context chunks
-            var contextChunks = results.Select(r => r.Content).ToList();
-            Console.WriteLine($"[DEBUG] Sending {contextChunks.Count} chunks to LLM");
+            // 3. Pass search results with source information to LLM
+            Console.WriteLine($"[DEBUG] Sending {results.Count} results to LLM with source files");
 
-            // 4. Generate response using LLM
-            var response = await _llmService.GenerateResponseAsync(query, contextChunks, cancellationToken);
+            // 4. Generate response using LLM (now includes source filenames)
+            var response = await _llmService.GenerateResponseAsync(query, results, cancellationToken);
             Console.WriteLine($"[DEBUG] LLM response length: {response?.Length ?? 0}");
 
             return response ?? "No response generated.";
@@ -85,11 +90,8 @@ public class RagService : IRagService
             yield break;
         }
 
-        // 3. Extract context chunks
-        var contextChunks = results.Select(r => r.Content).ToList();
-
-        // 4. Stream response from LLM
-        await foreach (var chunk in _llmService.StreamResponseAsync(query, contextChunks, cancellationToken))
+        // 3. Stream response from LLM with source information
+        await foreach (var chunk in _llmService.StreamResponseAsync(query, results, cancellationToken))
         {
             yield return chunk;
         }
@@ -210,5 +212,170 @@ public class RagService : IRagService
             ".md" => FileType.Markdown,
             _ => throw new NotSupportedException($"Unsupported file type: {extension}")
         };
+    }
+
+    // Phase 3: Conversation-aware query methods
+
+    public async Task<ChatMessage> AskQuestionWithContextAsync(
+        string query,
+        User user,
+        Guid? conversationId = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (_conversationStore == null)
+        {
+            throw new InvalidOperationException("Conversation store is not configured. Enable Phase 3 features in configuration.");
+        }
+
+        // 1. Get or create conversation
+        Conversation? conversation;
+        if (conversationId.HasValue)
+        {
+            conversation = await _conversationStore.GetConversationAsync(conversationId.Value, cancellationToken);
+            if (conversation == null)
+            {
+                throw new InvalidOperationException($"Conversation {conversationId} not found");
+            }
+        }
+        else
+        {
+            conversation = await _conversationStore.CreateConversationAsync(user.Username, query, cancellationToken);
+        }
+
+        // 2. Build conversation context from previous messages
+        var conversationContext = conversation.Messages
+            .TakeLast(5) // Last 5 messages for context
+            .Select(m => $"User: {m.Query}\nAssistant: {m.Response}")
+            .ToList();
+
+        // 3. Create embedding for the query
+        var queryVector = await _embeddingService.CreateEmbeddingAsync(query, cancellationToken);
+
+        // 4. Search vector store with permission filtering
+        var results = await _vectorStore.SearchAsync(queryVector, user.Groups, limit: 5, cancellationToken);
+
+        if (!results.Any())
+        {
+            var emptyMessage = new ChatMessage
+            {
+                ConversationId = conversation.Id,
+                Username = user.Username,
+                Query = query,
+                Response = "I couldn't find any relevant information in the documents you have access to.",
+                Timestamp = DateTime.UtcNow,
+                ConversationContext = conversationContext
+            };
+
+            await _conversationStore.AddMessageAsync(conversation.Id, emptyMessage, cancellationToken);
+            return emptyMessage;
+        }
+
+        // 5. Apply ML.NET reranking if available
+        if (_reranker != null)
+        {
+            results = await _reranker.RerankAsync(query, results, cancellationToken);
+        }
+
+        // 6. Generate response using LLM
+        var response = await _llmService.GenerateResponseAsync(query, results, cancellationToken);
+
+        // 7. Get confidence score if ML.NET is available
+        float? confidenceScore = null;
+        if (_reranker != null && results.Any())
+        {
+            confidenceScore = await _reranker.GetConfidenceScoreAsync(query, results.First().Content, cancellationToken);
+        }
+
+        // 8. Create chat message with full metadata
+        var chatMessage = new ChatMessage
+        {
+            ConversationId = conversation.Id,
+            Username = user.Username,
+            Query = query,
+            Response = response ?? "No response generated.",
+            Timestamp = DateTime.UtcNow,
+            SourceDocuments = results.Select(r => r.SourceFile).Distinct().ToList(),
+            SourceChunks = results.Select(r => new SourceChunk
+            {
+                Content = r.Content,
+                SourceFile = r.SourceFile,
+                RelevanceScore = r.Score,
+                ChunkIndex = (int)(r.Metadata.GetValueOrDefault("chunk_index") ?? 0),
+                IngestionDate = r.Metadata.ContainsKey("ingestion_date")
+                    ? (DateTime)r.Metadata["ingestion_date"]
+                    : DateTime.MinValue
+            }).ToList(),
+            ConfidenceScore = confidenceScore,
+            ConversationContext = conversationContext
+        };
+
+        // 9. Store message in conversation
+        await _conversationStore.AddMessageAsync(conversation.Id, chatMessage, cancellationToken);
+
+        return chatMessage;
+    }
+
+    public async IAsyncEnumerable<string> AskQuestionWithContextStreamAsync(
+        string query,
+        User user,
+        Guid conversationId,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        if (_conversationStore == null)
+        {
+            yield return "Conversation store is not configured.";
+            yield break;
+        }
+
+        // 1. Get conversation
+        var conversation = await _conversationStore.GetConversationAsync(conversationId, cancellationToken);
+        if (conversation == null)
+        {
+            yield return $"Conversation {conversationId} not found.";
+            yield break;
+        }
+
+        // 2. Create embedding and search
+        var queryVector = await _embeddingService.CreateEmbeddingAsync(query, cancellationToken);
+        var results = await _vectorStore.SearchAsync(queryVector, user.Groups, limit: 5, cancellationToken);
+
+        if (!results.Any())
+        {
+            yield return "I couldn't find any relevant information in the documents you have access to.";
+            yield break;
+        }
+
+        // 3. Apply reranking if available
+        if (_reranker != null)
+        {
+            results = await _reranker.RerankAsync(query, results, cancellationToken);
+        }
+
+        // 4. Stream response
+        var responseBuilder = new StringBuilder();
+        await foreach (var chunk in _llmService.StreamResponseAsync(query, results, cancellationToken))
+        {
+            responseBuilder.Append(chunk);
+            yield return chunk;
+        }
+
+        // 5. Store complete message after streaming
+        var chatMessage = new ChatMessage
+        {
+            ConversationId = conversationId,
+            Username = user.Username,
+            Query = query,
+            Response = responseBuilder.ToString(),
+            Timestamp = DateTime.UtcNow,
+            SourceDocuments = results.Select(r => r.SourceFile).Distinct().ToList(),
+            SourceChunks = results.Select(r => new SourceChunk
+            {
+                Content = r.Content,
+                SourceFile = r.SourceFile,
+                RelevanceScore = r.Score
+            }).ToList()
+        };
+
+        await _conversationStore.AddMessageAsync(conversationId, chatMessage, cancellationToken);
     }
 }
