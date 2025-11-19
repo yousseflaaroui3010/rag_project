@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\03.Infrastructure\\Cortex.Infrastructure\\Cortex.Infrastructure.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj",
+        "projectName": "Cortex.Domain",
+        "projectPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\02.Application\\Cortex.Application\\Cortex.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\02.Application\\Cortex.Application\\Cortex.Application.csproj",
+        "projectName": "Cortex.Application",
+        "projectPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\02.Application\\Cortex.Application\\Cortex.Application.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\02.Application\\Cortex.Application\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj": {
+                "projectPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\03.Infrastructure\\Cortex.Infrastructure\\Cortex.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\03.Infrastructure\\Cortex.Infrastructure\\Cortex.Infrastructure.csproj",
+        "projectName": "Cortex.Infrastructure",
+        "projectPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\03.Infrastructure\\Cortex.Infrastructure\\Cortex.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\03.Infrastructure\\Cortex.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj": {
+                "projectPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\01.Core\\Cortex.Domain\\Cortex.Domain.csproj"
+              },
+              "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\02.Application\\Cortex.Application\\Cortex.Application.csproj": {
+                "projectPath": "C:\\Users\\lenovo\\OneDrive\\Images\\rag_project\\src\\02.Application\\Cortex.Application\\Cortex.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.Hosting.Abstractions": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.ML": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
+            "PdfPig": {
+              "target": "Package",
+              "version": "[0.1.12, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

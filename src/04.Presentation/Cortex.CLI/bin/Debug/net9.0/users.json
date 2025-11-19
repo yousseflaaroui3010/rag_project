@@ -1,0 +1,22 @@
+[
+  {
+    "Username": "admin",
+    "Title": "System Administrator",
+    "Groups": [ "Admin", "Managers", "HR", "Employees" ]
+  },
+  {
+    "Username": "jdoe",
+    "Title": "HR Manager",
+    "Groups": [ "HR", "Employees" ]
+  },
+  {
+    "Username": "bsmith",
+    "Title": "Intern",
+    "Groups": [ "Employees" ]
+  },
+  {
+    "Username": "mwilson",
+    "Title": "Engineering Manager",
+    "Groups": [ "Managers", "Employees" ]
+  }
+]
