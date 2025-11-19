@@ -1,21 +1,25 @@
 [
   {
     "Username": "admin",
+    "FullName": "System Admin",
     "Title": "System Administrator",
     "Groups": [ "Admin", "Managers", "HR", "Employees" ]
   },
   {
     "Username": "jdoe",
+    "FullName": "Jane Doe",
     "Title": "HR Manager",
     "Groups": [ "HR", "Employees" ]
   },
   {
     "Username": "bsmith",
+    "FullName": "Bob Smith",
     "Title": "Intern",
     "Groups": [ "Employees" ]
   },
   {
     "Username": "mwilson",
+    "FullName": "Mike Wilson",
     "Title": "Engineering Manager",
     "Groups": [ "Managers", "Employees" ]
   }

@@ -90,3 +90,4 @@ c:\Users\lenovo\OneDrive\Images\rag_project\src\04.Presentation\Cortex.CLI\obj\D
 c:\Users\lenovo\OneDrive\Images\rag_project\src\04.Presentation\Cortex.CLI\obj\Debug\net9.0\Cortex.CLI.pdb
 c:\Users\lenovo\OneDrive\Images\rag_project\src\04.Presentation\Cortex.CLI\obj\Debug\net9.0\Cortex.CLI.genruntimeconfig.cache
 c:\Users\lenovo\OneDrive\Images\rag_project\src\04.Presentation\Cortex.CLI\obj\Debug\net9.0\ref\Cortex.CLI.dll
+C:\Users\lenovo\OneDrive\Images\rag_project\src\04.Presentation\Cortex.CLI\obj\Debug\net9.0\Cortex.CLI.sourcelink.json

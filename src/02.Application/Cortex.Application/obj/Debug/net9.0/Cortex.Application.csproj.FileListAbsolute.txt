@@ -13,3 +13,4 @@ c:\Users\lenovo\OneDrive\Images\rag_project\src\02.Application\Cortex.Applicatio
 c:\Users\lenovo\OneDrive\Images\rag_project\src\02.Application\Cortex.Application\obj\Debug\net9.0\refint\Cortex.Application.dll
 c:\Users\lenovo\OneDrive\Images\rag_project\src\02.Application\Cortex.Application\obj\Debug\net9.0\Cortex.Application.pdb
 C:\Users\lenovo\OneDrive\Images\rag_project\src\02.Application\Cortex.Application\obj\Debug\net9.0\ref\Cortex.Application.dll
+C:\Users\lenovo\OneDrive\Images\rag_project\src\02.Application\Cortex.Application\obj\Debug\net9.0\Cortex.Application.sourcelink.json

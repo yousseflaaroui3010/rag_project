@@ -15,3 +15,4 @@ c:\Users\lenovo\OneDrive\Images\rag_project\src\03.Infrastructure\Cortex.Infrast
 c:\Users\lenovo\OneDrive\Images\rag_project\src\03.Infrastructure\Cortex.Infrastructure\obj\Debug\net9.0\refint\Cortex.Infrastructure.dll
 c:\Users\lenovo\OneDrive\Images\rag_project\src\03.Infrastructure\Cortex.Infrastructure\obj\Debug\net9.0\Cortex.Infrastructure.pdb
 c:\Users\lenovo\OneDrive\Images\rag_project\src\03.Infrastructure\Cortex.Infrastructure\obj\Debug\net9.0\ref\Cortex.Infrastructure.dll
+C:\Users\lenovo\OneDrive\Images\rag_project\src\03.Infrastructure\Cortex.Infrastructure\obj\Debug\net9.0\Cortex.Infrastructure.sourcelink.json

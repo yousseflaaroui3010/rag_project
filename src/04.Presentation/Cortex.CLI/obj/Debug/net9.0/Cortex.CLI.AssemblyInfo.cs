@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Cortex.CLI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d8400a6c609f8a17faeec658974a980f8ab58b91")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9df32d9825fd2d598bf86f77b4c2ebb6a1945609")]
 [assembly: System.Reflection.AssemblyProductAttribute("Cortex.CLI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Cortex.CLI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

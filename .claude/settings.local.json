@@ -12,7 +12,8 @@
       "Bash(ollama list:*)",
       "Bash(ollama pull:*)",
       "Bash(dotnet run)",
-      "Bash(taskkill //F //PID 15276)"
+      "Bash(taskkill //F //PID 15276)",
+      "Bash(taskkill:*)"
     ],
     "deny": [],
     "ask": []

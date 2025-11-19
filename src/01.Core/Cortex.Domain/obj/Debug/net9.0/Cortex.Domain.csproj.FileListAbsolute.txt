@@ -9,3 +9,4 @@ c:\Users\lenovo\OneDrive\Images\rag_project\src\01.Core\Cortex.Domain\obj\Debug\
 c:\Users\lenovo\OneDrive\Images\rag_project\src\01.Core\Cortex.Domain\obj\Debug\net9.0\refint\Cortex.Domain.dll
 c:\Users\lenovo\OneDrive\Images\rag_project\src\01.Core\Cortex.Domain\obj\Debug\net9.0\Cortex.Domain.pdb
 c:\Users\lenovo\OneDrive\Images\rag_project\src\01.Core\Cortex.Domain\obj\Debug\net9.0\ref\Cortex.Domain.dll
+C:\Users\lenovo\OneDrive\Images\rag_project\src\01.Core\Cortex.Domain\obj\Debug\net9.0\Cortex.Domain.sourcelink.json

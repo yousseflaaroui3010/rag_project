@@ -63,7 +63,7 @@ public class RagService : IRagService
             Console.WriteLine($"[DEBUG] Sending {results.Count} results to LLM with source files");
 
             // 4. Generate response using LLM (now includes source filenames)
-            var response = await _llmService.GenerateResponseAsync(query, results, cancellationToken);
+            var response = await _llmService.GenerateResponseAsync(query, results, user, cancellationToken);
             Console.WriteLine($"[DEBUG] LLM response length: {response?.Length ?? 0}");
 
             return response ?? "No response generated.";
@@ -91,7 +91,7 @@ public class RagService : IRagService
         }
 
         // 3. Stream response from LLM with source information
-        await foreach (var chunk in _llmService.StreamResponseAsync(query, results, cancellationToken))
+        await foreach (var chunk in _llmService.StreamResponseAsync(query, results, user, cancellationToken))
         {
             yield return chunk;
         }
@@ -277,7 +277,7 @@ public class RagService : IRagService
         }
 
         // 6. Generate response using LLM
-        var response = await _llmService.GenerateResponseAsync(query, results, cancellationToken);
+        var response = await _llmService.GenerateResponseAsync(query, results, user, cancellationToken);
 
         // 7. Get confidence score if ML.NET is available
         float? confidenceScore = null;
@@ -353,7 +353,7 @@ public class RagService : IRagService
 
         // 4. Stream response
         var responseBuilder = new StringBuilder();
-        await foreach (var chunk in _llmService.StreamResponseAsync(query, results, cancellationToken))
+        await foreach (var chunk in _llmService.StreamResponseAsync(query, results, user, cancellationToken))
         {
             responseBuilder.Append(chunk);
             yield return chunk;
